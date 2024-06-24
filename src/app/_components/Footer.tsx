@@ -7,7 +7,7 @@ export default function Footer() {
                 <div className="flex flex-col">
                     <Link href="/" className="hover:underline">Home</Link>
                     <Link href="/#about" className="hover:underline">About</Link>
-                    <Link href="https://wku.edu/academy" className="hover:underline">Gatton Academy's Homepage</Link>
+                    <Link href="https://wku.edu/academy" className="hover:underline">Gatton Academy Homepage</Link>
 
                     <p className="pt-2">This website is not affiliated with Gatton Academy or Western Kentucky University.</p>
                     <p>Eldon Williams © 2024</p>
