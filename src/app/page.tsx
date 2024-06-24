@@ -37,7 +37,7 @@ export default async function Home() {
         <DualInfo>
           <div className="flex flex-col">
             <p className="text-3xl font-bold sm:pb-2">Ready?</p>
-            <p className="hidden sm:block">Join us using the GroupMe QR code, or follow <Link href="https://github.com/eldonwilliams/gattoncs-club/blob/main/public/content/groupme.JPG?raw=true" className="hover:underline font-bold visited:text-blue-500">this</Link> link.</p>
+            <p className="hidden sm:block">Join us using the GroupMe QR code, or follow <Link href="https://groupme.com/join_group/100879026/LsJE1CBd" className="hover:underline font-bold visited:text-blue-500">this</Link> link.</p>
             <p className="block sm:hidden">Join us using the GroupMe QR code.</p>
           </div>
           <div>
@@ -50,7 +50,7 @@ export default async function Home() {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <Image src="/content/groupme.jpg" className="rounded-lg" alt="GroupMe QR Code" width={200} height={200} />
+                <Image src="https://github.com/eldonwilliams/gattoncs-club/blob/main/public/content/groupme.JPG?raw=true" className="rounded-lg" alt="GroupMe QR Code" width={200} height={200} />
               </CardContent>
               <CardFooter>
                 <p>Scan with your device.</p>
