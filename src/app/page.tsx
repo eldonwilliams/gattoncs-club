@@ -50,7 +50,7 @@ export default async function Home() {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <Image src="/content/groupme.jpg" className="rounded-lg" alt="GroupMe QR Code" width={200} height={200} />
+                <Image src="/groupme.jpg" className="rounded-lg" alt="GroupMe QR Code" width={200} height={200} />
               </CardContent>
               <CardFooter>
                 <p>Scan with your device.</p>
