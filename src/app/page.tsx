@@ -10,7 +10,7 @@ export default async function Home() {
   return (
     <main className="flex gap-2 min-h-screen flex-col items-center">
       <div className="w-full max-w-[900px] flex flex-col items-center px-6">
-        <p className="text-2xl float-left break-after-all pb-8 w-full">
+        <p className="text-2xl float-left break-after-all pt-4 pb-8 w-full">
           Welcome,<br></br><span className=" font-extrabold text-4xl">Gatton Computer Science Club</span><span className="text-4xl">!</span>
         </p>
         {/* <p className="text-lg font-medium pb-2 w-full">What is this?</p>

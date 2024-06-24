@@ -9,7 +9,7 @@ export default function Navbar() {
       <div className="sticky top-0 flex justify-center w-full backdrop-blur-md border-b p-4">
         <div className="flex items-center flex-row w-full max-w-[900px]">
         <div className="w-max flex flex-row gap-4 flex-grow h-full items-center">
-          <Image src="/favicon.png" alt="Gatton CS Logo" width="56" height="56" />
+          <Image src="/favicon.png" alt="Gatton CS Logo" width="48" height="48" />
           <Navlink href="/#">
             Home
           </Navlink>
