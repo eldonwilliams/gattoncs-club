@@ -25,7 +25,7 @@ export default async function Home() {
           </div>
           <div className="pl-6 flex flex-col">
             <p className="text-3xl font-bold sm:pb-2">What is this?</p>
-            <p className="">This is a space Gatton's Computer Science Club members can...</p>
+            <p className="">This is a space Gatton&apos;s Computer Science Club members can...</p>
             <ul className="list-disc">
               <li>Share code and projects</li>
               <li>Catch up on meetings</li>
