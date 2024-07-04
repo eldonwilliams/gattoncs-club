@@ -13,10 +13,6 @@ export default async function Home() {
         <p className="text-2xl float-left break-after-all pt-4 pb-8 w-full">
           Welcome,<br></br><span className=" font-extrabold text-4xl">Gatton Computer Science Club</span><span className="text-4xl">!</span>
         </p>
-        {/* <p className="text-lg font-medium pb-2 w-full">What is this?</p>
-        <p className="pb-12">
-          This website hosts content for Gatton Academy's Computer Science Club. It is a place for members to share code, projects, and anything else. Additionally, this site will host content covered in the meetings so members who miss one will be able to get caught up. Content will unlock as we work through projects, but will stay available forever after that.
-        </p> */}
         <DualInfo>
           <div className="w-full sm:w-max p-4 order-1 sm:order-none flex flex-row sm:flex-col justify-evenly sm:justify-normal sm:gap-4 self-center">
             <Share size={32} />

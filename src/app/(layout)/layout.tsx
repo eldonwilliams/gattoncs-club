@@ -1,0 +1,22 @@
+import Navbar from "./_components/Navbar";
+import Footer from "./_components/Footer";
+
+export const metadata = {
+  title: "Computer Science Club",
+  description: "Gatton Computer Science Club Homepage",
+  icons: [{ rel: "icon", url: "/favicon.ico" }],
+};
+
+export default function Layout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <>
+      <Navbar />
+      {children}
+      <Footer />
+    </>
+  );
+}

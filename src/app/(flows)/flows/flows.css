@@ -1,0 +1,15 @@
+.blob {
+    animation: borderradius infinite 20s;
+}
+
+@keyframes borderradius {
+    100% {
+        border-radius: 87% 13% 73% 27% / 24% 83% 17% 76% ;
+    }
+    50% {
+        border-radius: 37% 63% 36% 64% / 75% 32% 68% 25% ;
+    }
+    0% {
+        border-radius: 87% 13% 73% 27% / 24% 83% 17% 76% ;
+    }
+}
