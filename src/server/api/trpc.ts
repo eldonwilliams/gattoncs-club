@@ -26,7 +26,10 @@ import { NextRequest, NextResponse } from "next/server";
  *
  * @see https://trpc.io/docs/server/context
  */
-export const createTRPCContext = async (opts: { headers: Headers, session: string | false, }) => {
+export const createTRPCContext = async (opts: {
+  headers: Headers;
+  session: string | false;
+}) => {
   return {
     db,
     ...opts,

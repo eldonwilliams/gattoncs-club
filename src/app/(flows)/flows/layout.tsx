@@ -1,9 +1,7 @@
 import { ReactNode, Suspense } from "react";
 
-import './flows.css';
+import "./flows.css";
 
-export default function FlowsLayout({
-    children
-}: { children: ReactNode }) {
-    return <Suspense>{children}</Suspense>;
+export default function FlowsLayout({ children }: { children: ReactNode }) {
+  return <Suspense>{children}</Suspense>;
 }

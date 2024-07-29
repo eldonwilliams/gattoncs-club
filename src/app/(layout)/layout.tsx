@@ -1,5 +1,5 @@
-import Navbar from "./_components/Navbar";
-import Footer from "./_components/Footer";
+import HomeNavbar from "./_components/HomeNavbar";
+import Footer from "../_components/Footer";
 
 export const metadata = {
   title: "Computer Science Club",
@@ -7,14 +7,10 @@ export const metadata = {
   icons: [{ rel: "icon", url: "/favicon.ico" }],
 };
 
-export default function Layout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <Navbar />
+      <HomeNavbar />
       {children}
       <Footer />
     </>

@@ -19,7 +19,10 @@ import { string, z } from "zod";
  *
  * @see https://orm.drizzle.team/docs/goodies#multi-project-schema
  */
-export const createTable = pgTableCreator((name) => `${process.env.DB_CONTAINER_NAME ?? "gattoncs-club-undefined"}_${name}`);
+export const createTable = pgTableCreator(
+  (name) =>
+    `${process.env.DB_CONTAINER_NAME ?? "gattoncs-club-undefined"}_${name}`,
+);
 
 export const users = createTable("users", {
   id: serial("id").primaryKey(),
@@ -52,7 +55,7 @@ export const sessions = createTable("sessions", {
   id: serial("id").primaryKey(),
   token: varchar("token").notNull().unique(),
   userId: integer("user_id").notNull(),
-  active: boolean("active").default(true).notNull()
+  active: boolean("active").default(true).notNull(),
 });
 
 export const sessionSchema = z.object({
@@ -60,8 +63,8 @@ export const sessionSchema = z.object({
   token: z.string(),
   userId: z.number().int(),
   active: z.boolean(),
-})
+});
 
 export const sessionsRelations = relations(sessions, ({ one }) => ({
-  user: one(users, { fields: [sessions.userId], references: [users.id], }),
+  user: one(users, { fields: [sessions.userId], references: [users.id] }),
 }));

@@ -6,7 +6,6 @@ import { ThemeProvider } from "./_components/ThemeProvider";
 import { TooltipProvider } from "~/components/ui/tooltip";
 import { Toaster } from "~/components/ui/toaster";
 
-
 export const metadata = {
   title: "Computer Science Club",
   description: "Gatton Computer Science Club Homepage",
@@ -19,7 +18,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${GeistSans.variable}`}>
+    <html
+      lang="en"
+      className={`${GeistSans.variable}`}
+    >
       <body className="min-h-screen">
         <ThemeProvider
           attribute="class"
