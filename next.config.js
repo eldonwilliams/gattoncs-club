@@ -5,6 +5,15 @@
 await import("./src/env.js");
 
 /** @type {import("next").NextConfig} */
-const config = {};
+const config = {
+    images: {
+        remotePatterns: [
+            {
+                hostname: "*.wku.edu",
+                protocol: "https"
+            }
+        ]
+    }
+};
 
 export default config;

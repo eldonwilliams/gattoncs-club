@@ -6,11 +6,13 @@
  * TL;DR - This is where all the tRPC server stuff is created and plugged in. The pieces you will
  * need to use are documented accordingly near the end.
  */
-import { initTRPC } from "@trpc/server";
+import { initTRPC, TRPCError } from "@trpc/server";
 import superjson from "superjson";
 import { ZodError } from "zod";
 
 import { db } from "~/server/db";
+import verifySession from "../db/queries/verifySession";
+import { NextRequest, NextResponse } from "next/server";
 
 /**
  * 1. CONTEXT
@@ -24,7 +26,7 @@ import { db } from "~/server/db";
  *
  * @see https://trpc.io/docs/server/context
  */
-export const createTRPCContext = async (opts: { headers: Headers }) => {
+export const createTRPCContext = async (opts: { headers: Headers, session: string | false, }) => {
   return {
     db,
     ...opts,
@@ -40,6 +42,7 @@ export const createTRPCContext = async (opts: { headers: Headers }) => {
  */
 const t = initTRPC.context<typeof createTRPCContext>().create({
   transformer: superjson,
+
   errorFormatter({ shape, error }) {
     return {
       ...shape,
@@ -81,3 +84,31 @@ export const createTRPCRouter = t.router;
  * are logged in.
  */
 export const publicProcedure = t.procedure;
+
+export const privateProcedure = t.procedure.use(async ({ ctx, ...opts }) => {
+  console.log(ctx.session);
+  if (ctx.session === false) {
+    throw new TRPCError({
+      code: "UNAUTHORIZED",
+    });
+  }
+
+  const valid = await verifySession(ctx.session);
+  if (valid) {
+    return opts.next();
+  } else {
+    throw new TRPCError({
+      code: "UNAUTHORIZED",
+    });
+  }
+});
+
+export const publicOnlyProcedure = t.procedure.use(async ({ ctx, ...opts }) => {
+  if (ctx.session !== false) {
+    throw new TRPCError({
+      code: "UNAUTHORIZED",
+    });
+  }
+
+  return opts.next();
+});
