@@ -1,7 +1,7 @@
 // Example model schema from the Drizzle docs
 // https://orm.drizzle.team/docs/sql-schema-declaration
 
-import { relations } from "drizzle-orm";
+import { relations, InferSelectModel, } from "drizzle-orm";
 import {
   boolean,
   integer,
@@ -32,17 +32,7 @@ export const users = createTable("users", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
-export const userSchema = z.object({
-  id: z.number().int(),
-  email: z.string().email(),
-  username: z.string().min(2).max(12),
-  passwordHash: z.string(),
-  createdAt: z.date(),
-});
-
-export const usersRelations = relations(users, ({ many }) => ({
-  sessions: many(sessions),
-}));
+export type userModel = InferSelectModel<typeof users>;
 
 export const verificationChallenges = createTable("challenges", {
   id: serial("id").primaryKey(),
@@ -58,12 +48,58 @@ export const sessions = createTable("sessions", {
   active: boolean("active").default(true).notNull(),
 });
 
-export const sessionSchema = z.object({
-  id: z.number().int(),
-  token: z.string(),
-  userId: z.number().int(),
-  active: z.boolean(),
+export type sessionSchema = InferSelectModel<typeof sessions>;
+
+export const posts = createTable("posts", {
+  id: serial("id").primaryKey(),
+  content: varchar("content").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  authorId: integer("author_id").notNull(),
 });
+
+export type postSchema = InferSelectModel<typeof posts>;
+
+export const postHearts = createTable("postHearts", {
+  id: serial("id").primaryKey(),
+  postId: integer("post_id").notNull(),
+  userId: integer("user_id").notNull(),
+});
+
+export const comments = createTable("comments", {
+  id: serial("id").primaryKey(),
+  content: varchar("content").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  authorId: integer("author_id").notNull(),
+  postId: integer("post_id").notNull(),
+});
+
+export type commentSchema = InferSelectModel<typeof comments>;
+
+export const commentsRelations = relations(comments, ({ one, }) => ({
+  author: one(users, {
+    fields: [comments.authorId],
+    references: [users.id],
+  }),
+  post: one(posts, {
+    fields: [comments.postId],
+    references: [posts.id],
+  }),
+}));
+
+export const postsRelations = relations(posts, ({ many, one, }) => ({
+  author: one(users, {
+    fields: [posts.authorId],
+    references: [users.id],
+  }),
+  comments: many(comments),
+  hearts: many(postHearts),
+}));
+
+export const usersRelations = relations(users, ({ many }) => ({
+  comments: many(comments),
+  posts: many(posts),
+  sessions: many(sessions),
+}));
 
 export const sessionsRelations = relations(sessions, ({ one }) => ({
   user: one(users, { fields: [sessions.userId], references: [users.id] }),

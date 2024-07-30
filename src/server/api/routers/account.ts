@@ -1,8 +1,6 @@
 import {
   sessions,
-  users,
-  userSchema,
-  verificationChallenges,
+  users
 } from "~/server/db/schema";
 import {
   createTRPCRouter,
@@ -14,7 +12,7 @@ import { z } from "zod";
 import { hashSync, compareSync } from "bcrypt";
 import { db } from "~/server/db";
 import { TRPCError } from "@trpc/server";
-import { and, count, eq, or } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { randomUUID } from "crypto";
 import { cookies } from "next/headers";
 import createVerficiationChallenge from "~/server/db/queries/createVerificationChallenge";

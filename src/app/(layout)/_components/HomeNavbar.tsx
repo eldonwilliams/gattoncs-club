@@ -41,14 +41,16 @@ export default async function HomeNavbar() {
             {authenticated && (
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className="h-10 w-10 sm:w-auto sm:py-2 sm:pl-3 sm:pr-4"
-                  >
-                    <User className="h-5 w-5 sm:mr-1 sm:h-4 sm:w-4" />{" "}
-                    <p className="hidden sm:inline">Dashboard</p>
-                  </Button>
+                  <Link href="/dashboard">
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="h-10 w-10 sm:w-auto sm:py-2 sm:pl-3 sm:pr-4"
+                    >
+                      <User className="h-5 w-5 sm:mr-1 sm:h-4 sm:w-4" />{" "}
+                      <p className="hidden sm:inline">Dashboard</p>
+                    </Button>
+                  </Link>
                 </TooltipTrigger>
                 <TooltipContent>Go to your dashboard</TooltipContent>
               </Tooltip>
@@ -58,10 +60,7 @@ export default async function HomeNavbar() {
                 <Link href="/flows/signup">
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <Button
-                        size="icon"
-                        variant="outline"
-                      >
+                      <Button size="icon" variant="outline">
                         <UserRoundPlus />
                       </Button>
                     </TooltipTrigger>
@@ -73,10 +72,7 @@ export default async function HomeNavbar() {
                 <Link href="/flows/login">
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <Button
-                        size="icon"
-                        variant="outline"
-                      >
+                      <Button size="icon" variant="outline">
                         <LogIn />
                       </Button>
                     </TooltipTrigger>

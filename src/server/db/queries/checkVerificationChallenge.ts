@@ -1,7 +1,6 @@
 import { eq } from "drizzle-orm";
 import { db } from "..";
-import { users, userSchema, verificationChallenges } from "../schema";
-import { z } from "zod";
+import { users, userModel, verificationChallenges } from "../schema";
 
 export default async function checkVerificationChallenge(
   token: string,
@@ -20,7 +19,7 @@ export default async function checkVerificationChallenge(
   if (result) {
     await db.transaction(async (tx) => {
       await tx.insert(users).values({
-        ...(challenge.userdata as z.infer<typeof userSchema>),
+        ...(challenge.userdata as userModel),
       });
       await tx
         .delete(verificationChallenges)
