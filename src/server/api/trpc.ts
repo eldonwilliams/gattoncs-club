@@ -11,7 +11,7 @@ import superjson from "superjson";
 import { ZodError } from "zod";
 
 import { db } from "~/server/db";
-import verifySession from "../db/queries/verifySession";
+import verifySession from "../db/queries/accounts/verifySession";
 import { NextRequest, NextResponse } from "next/server";
 
 /**
@@ -89,7 +89,6 @@ export const createTRPCRouter = t.router;
 export const publicProcedure = t.procedure;
 
 export const privateProcedure = t.procedure.use(async ({ ctx, ...opts }) => {
-  console.log(ctx.session);
   if (ctx.session === false) {
     throw new TRPCError({
       code: "UNAUTHORIZED",

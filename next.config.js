@@ -16,7 +16,8 @@ const config = {
     },
     eslint: {
         ignoreDuringBuilds: true,
-    }
+    },
+    compiler: {}
 };
 
 export default config;

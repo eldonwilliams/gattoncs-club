@@ -1,8 +1,7 @@
 import "server-only";
 
 import { cookies } from "next/headers";
-import { z } from "zod";
-import getUserFromSession from "~/server/db/queries/getUserFromSession";
+import getUserFromSession from "~/server/db/queries/accounts/getUserFromSession";
 import { userModel } from "~/server/db/schema";
 
 export interface UseUserData {
@@ -22,6 +21,13 @@ export default async function useUser(): Promise<UseUserData> {
   const userSessionToken = sessionCookie!.value;
 
   const user = await getUserFromSession(userSessionToken);
+
+  if (user === undefined) {
+    return {
+      user,
+      authenticated: false,
+    };
+  }
 
   return {
     user,

@@ -1,0 +1,35 @@
+import { randomUUID } from "crypto";
+import { db } from "../..";
+import { verificationChallenges } from "../../schema";
+import { ServerClient } from "postmark";
+
+const client = new ServerClient(process.env.POSTMARK_TOKEN!);
+
+export default async function createVerficiationChallenge(
+  userdata: Record<string, any>,
+): Promise<{ token: string; answer: string } | undefined> {
+  const res = await db
+    .insert(verificationChallenges)
+    .values({
+      token: randomUUID(),
+      answer: "XXXXXX"
+        .split("")
+        .map(() => Math.floor(Math.random() * 10).toString())
+        .join(""),
+      userdata,
+    })
+    .returning();
+
+  if (res.length > 0) {
+    client.sendEmailWithTemplate({
+      From: "noreply@gattoncs.club",
+      To: userdata.email!,
+      TemplateAlias: "email-verification",
+      TemplateModel: {
+        answer: res[0]!.answer,
+      },
+    });
+  }
+
+  return res.length > 0 ? res[0]! : undefined;
+}

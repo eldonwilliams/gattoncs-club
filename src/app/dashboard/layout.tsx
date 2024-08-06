@@ -1,17 +1,19 @@
-import { ReactNode } from "react";
 import DashboardNavbar from "./_components/DashboardNavbar";
 import Footer from "../_components/Footer";
+import AuthenticatedView from "../_components/AuthenticatedView";
 
 export default function DashboardLayout({
   children,
 }: {
-  children?: ReactNode;
+  children?: JSX.Element;
 }) {
   return (
-    <>
-      <DashboardNavbar />
-      {children}
-      <Footer />
-    </>
+    <AuthenticatedView>
+      <>
+        <DashboardNavbar />
+        {children}
+        <Footer />
+      </>
+    </AuthenticatedView>
   );
 }

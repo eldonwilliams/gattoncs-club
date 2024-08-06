@@ -1,3 +1,5 @@
+import "server-only";
+
 import {
   sessions,
   users
@@ -15,8 +17,8 @@ import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import { randomUUID } from "crypto";
 import { cookies } from "next/headers";
-import createVerficiationChallenge from "~/server/db/queries/createVerificationChallenge";
-import checkVerificationChallenge from "~/server/db/queries/checkVerificationChallenge";
+import createVerficiationChallenge from "~/server/db/queries/accounts/createVerificationChallenge";
+import checkVerificationChallenge from "~/server/db/queries/accounts/checkVerificationChallenge";
 
 export const accountRouter = createTRPCRouter({
   register: publicOnlyProcedure
@@ -157,7 +159,6 @@ export const accountRouter = createTRPCRouter({
         });
       }
 
-      console.log(res[0]!.token);
       cookies().set("session", res[0]!.token);
     }),
   logout: privateProcedure.mutation(() => {

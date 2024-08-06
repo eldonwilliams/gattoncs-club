@@ -1,7 +1,7 @@
 // Example model schema from the Drizzle docs
 // https://orm.drizzle.team/docs/sql-schema-declaration
 
-import { relations, InferSelectModel, } from "drizzle-orm";
+import { relations, InferSelectModel } from "drizzle-orm";
 import {
   boolean,
   integer,
@@ -11,7 +11,7 @@ import {
   timestamp,
   varchar,
 } from "drizzle-orm/pg-core";
-import { string, z } from "zod";
+import cryptoRandomString from "crypto-random-string";
 
 /**
  * This is an example of how to use the multi-project schema feature of Drizzle ORM. Use the same
@@ -25,7 +25,10 @@ export const createTable = pgTableCreator(
 );
 
 export const users = createTable("users", {
-  id: serial("id").primaryKey(),
+  id: varchar("id")
+    .unique()
+    .primaryKey()
+    .$defaultFn(() => cryptoRandomString({ length: 12, type: "hex" })),
   email: varchar("email").unique().notNull(),
   username: varchar("username").unique().notNull(),
   passwordHash: varchar("password_hash").notNull(),
@@ -44,38 +47,44 @@ export const verificationChallenges = createTable("challenges", {
 export const sessions = createTable("sessions", {
   id: serial("id").primaryKey(),
   token: varchar("token").notNull().unique(),
-  userId: integer("user_id").notNull(),
+  userId: varchar("user_id").notNull(),
   active: boolean("active").default(true).notNull(),
 });
 
 export type sessionSchema = InferSelectModel<typeof sessions>;
 
 export const posts = createTable("posts", {
-  id: serial("id").primaryKey(),
+  id: varchar("id")
+    .unique()
+    .primaryKey()
+    .$defaultFn(() => cryptoRandomString({ length: 12, type: "hex" })),
   content: varchar("content").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
-  authorId: integer("author_id").notNull(),
+  authorId: varchar("author_id").notNull(),
 });
 
 export type postSchema = InferSelectModel<typeof posts>;
 
 export const postHearts = createTable("postHearts", {
   id: serial("id").primaryKey(),
-  postId: integer("post_id").notNull(),
-  userId: integer("user_id").notNull(),
+  postId: varchar("post_id").notNull(),
+  userId: varchar("user_id").notNull(),
 });
 
 export const comments = createTable("comments", {
-  id: serial("id").primaryKey(),
+  id: varchar("id")
+    .unique()
+    .primaryKey()
+    .$defaultFn(() => cryptoRandomString({ length: 12, type: "hex" })),
   content: varchar("content").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
-  authorId: integer("author_id").notNull(),
-  postId: integer("post_id").notNull(),
+  authorId: varchar("author_id").notNull(),
+  postId: varchar("post_id").notNull(),
 });
 
 export type commentSchema = InferSelectModel<typeof comments>;
 
-export const commentsRelations = relations(comments, ({ one, }) => ({
+export const commentsRelations = relations(comments, ({ one }) => ({
   author: one(users, {
     fields: [comments.authorId],
     references: [users.id],
@@ -86,13 +95,24 @@ export const commentsRelations = relations(comments, ({ one, }) => ({
   }),
 }));
 
-export const postsRelations = relations(posts, ({ many, one, }) => ({
+export const postsRelations = relations(posts, ({ many, one }) => ({
   author: one(users, {
     fields: [posts.authorId],
     references: [users.id],
   }),
   comments: many(comments),
   hearts: many(postHearts),
+}));
+
+export const postHeartsRelations = relations(postHearts, ({ one }) => ({
+  post: one(posts, {
+    fields: [postHearts.postId],
+    references: [posts.id],
+  }),
+  user: one(users, {
+    fields: [postHearts.userId],
+    references: [users.id],
+  }),
 }));
 
 export const usersRelations = relations(users, ({ many }) => ({

@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
-import { db } from "..";
-import { users, userModel, verificationChallenges } from "../schema";
+import { db } from "../..";
+import { users, userModel, verificationChallenges } from "../../schema";
 
 export default async function checkVerificationChallenge(
   token: string,

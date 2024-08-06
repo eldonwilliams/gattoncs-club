@@ -1,5 +1,4 @@
 import Link from "next/link";
-import HomeNavbar from "./_components/HomeNavbar";
 import {
   Card,
   CardContent,
@@ -10,7 +9,6 @@ import {
 import { Share, TvMinimalPlay, Hammer } from "lucide-react";
 import Image from "next/image";
 import DualInfo from "./_components/DualInfo";
-import useUser from "~/hooks/useUser";
 
 export default async function Home() {
   return (
