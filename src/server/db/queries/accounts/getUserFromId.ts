@@ -2,8 +2,8 @@ import "server-only";
 
 import { eq } from "drizzle-orm";
 import { db } from "../..";
-import { users } from "../../schema";
+import { user } from "../../schema/user";
 
 export default async function getUserFromId(id: string) {
-  return await db.query.users.findFirst({ where: eq(users.id, id) });
+  return await db.query.user.findFirst({ where: eq(user.id, id) });
 }

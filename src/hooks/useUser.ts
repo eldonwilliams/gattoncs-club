@@ -2,10 +2,10 @@ import "server-only";
 
 import { cookies } from "next/headers";
 import getUserFromSession from "~/server/db/queries/accounts/getUserFromSession";
-import { userModel } from "~/server/db/schema";
+import { UserType } from "~/server/db/schema/user";
 
 export interface UseUserData {
-  user: userModel | undefined;
+  user: UserType | undefined;
   authenticated: boolean;
 }
 

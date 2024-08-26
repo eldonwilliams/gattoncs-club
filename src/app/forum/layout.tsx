@@ -1,11 +1,11 @@
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 import Footer from "../_components/Footer";
 import HomeNavbar from "../(layout)/_components/HomeNavbar";
 import AuthenticatedView from "../_components/AuthenticatedView";
 
-export default function Layout({ children }: { children: ReactNode }) {
+export default async function Layout({ children }: { children: ReactNode }) {
   return (
-    <AuthenticatedView>
+    <AuthenticatedView scope="preview.forum">
       <>
         <HomeNavbar />
         {children}

@@ -2,7 +2,6 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2 } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { Button } from "~/components/ui/button";
@@ -15,31 +14,13 @@ import {
   FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
-import { useToast } from "~/components/ui/use-toast";
+import { insertUserSchema } from "~/server/db/schema/user";
 import { api } from "~/trpc/react";
 
-export const registerFormSchema = z
-  .object({
-    email: z
-      .string()
-      .email("Please enter a valid email.")
-      .endsWith("wku.edu", "Registration is closed to non-WKU emails."),
-    username: z
-      .string()
-      .min(2, "Username must be at least 2 characters.")
-      .max(12, "Username may be at most 12 characters.")
-      .refine(
-        (u) => /^[a-z0-9]+$/i.test(u) && !u.includes(" "),
-        "Only alphanumeric characters are allowed.",
-      ),
-    password: z
-      .string()
-      .min(8, "Must be at least 8 characters.")
-      .refine(
-        (p) => /^[ A-Za-z0-9_@./#&+-]*$/.test(p) && !p.includes(" "),
-        "Must only contain alphanumeric and special characters.",
-      ),
+export const registerFormSchema = insertUserSchema
+  .extend({
     confirmPassword: z.string(),
+    password: z.string(),
   })
   .superRefine(({ confirmPassword, password }, ctx) => {
     if (confirmPassword !== password) {
@@ -64,6 +45,7 @@ export default function RegisterForm({
 
   const form = useForm<z.infer<typeof registerFormSchema>>({
     resolver: zodResolver(registerFormSchema),
+    defaultValues: {},
   });
 
   function onSubmit({

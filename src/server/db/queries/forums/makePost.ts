@@ -1,6 +1,6 @@
 import "server-only";
 import { db } from "../..";
-import { posts } from "../../schema";
+import { post } from "../../schema/post";
 import getUserFromSession from "../accounts/getUserFromSession";
 
 /**
@@ -17,7 +17,7 @@ export default async function makePost(
 
     if (user === undefined) return false;
 
-    await db.insert(posts).values({
+    await db.insert(post).values({
       authorId: user.id,
       content,
     });

@@ -13,6 +13,7 @@ export const env = createEnv({
       .default("development"),
     DB_CONTAINER_NAME: z.string(),
     POSTMARK_TOKEN: z.string(),
+    GAPI_KEY: z.string(),
   },
 
   /**
@@ -33,6 +34,7 @@ export const env = createEnv({
     NODE_ENV: process.env.NODE_ENV,
     DB_CONTAINER_NAME: process.env.DB_CONTAINER_NAME,
     POSTMARK_TOKEN: process.env.POSTMARK_TOKEN,
+    GAPI_KEY: process.env.GAPI_KEY,
     // NEXT_PUBLIC_CLIENTVAR: process.env.NEXT_PUBLIC_CLIENTVAR,
   },
   /**

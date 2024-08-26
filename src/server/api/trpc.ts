@@ -13,6 +13,9 @@ import { ZodError } from "zod";
 import { db } from "~/server/db";
 import verifySession from "../db/queries/accounts/verifySession";
 import { NextRequest, NextResponse } from "next/server";
+import { hasScope } from "../db/scope";
+import userHasAuthenticationScope from "../db/queries/accounts/userHasAuthenticationScope";
+import getUserFromSession from "../db/queries/accounts/getUserFromSession";
 
 /**
  * 1. CONTEXT
@@ -104,6 +107,28 @@ export const privateProcedure = t.procedure.use(async ({ ctx, ...opts }) => {
     });
   }
 });
+
+export const authorizedProcedure = (scope: string) =>
+  privateProcedure.use(async ({ ctx, ...opts }) => {
+    if (ctx.session === false) {
+      throw new TRPCError({
+        code: "UNAUTHORIZED",
+      });
+    }
+    const id = await getUserFromSession(ctx.session);
+    if (id === undefined) {
+      throw new TRPCError({
+        code: "UNAUTHORIZED",
+      });
+    }
+    const has = await userHasAuthenticationScope(id.id, scope);
+    if (!has) {
+      throw new TRPCError({
+        code: "UNAUTHORIZED",
+      });
+    }
+    return opts.next();
+  });
 
 export const publicOnlyProcedure = t.procedure.use(async ({ ctx, ...opts }) => {
   if (ctx.session !== false) {

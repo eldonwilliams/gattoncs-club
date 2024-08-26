@@ -4,8 +4,7 @@ import { z } from "zod";
 import { createTRPCRouter, privateProcedure } from "../trpc";
 import getPost from "~/server/db/queries/forums/getPost";
 import { db } from "~/server/db";
-import { count, desc, eq, getTableColumns } from "drizzle-orm";
-import { comments, postHearts, posts, users } from "~/server/db/schema";
+import { post } from "~/server/db/schema/post";
 import getComments from "~/server/db/queries/forums/getComments";
 import countPostHearts from "~/server/db/queries/forums/countPostHearts";
 import getPosts from "~/server/db/queries/forums/getPosts";
@@ -32,7 +31,7 @@ export const forumRouter = createTRPCRouter({
         });
 
       const post = await db
-        .insert(posts)
+        .insert(post)
         .values({
           authorId: user.id,
           content: input.content,

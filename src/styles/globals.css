@@ -75,3 +75,19 @@
     @apply bg-background text-foreground;
   }
 }
+
+.without-ring:focus:not(:focus-visible) {
+  @apply focus:ring-0 focus:ring-offset-0 !important;
+}
+
+.without-ring:focus-visible {
+  @apply ring-2 ring-offset-2 !important;
+}
+
+*:focus:not(:focus-visible) {
+  @apply focus:ring-0 focus:ring-offset-0 !important;
+}
+
+*:focus-visible {
+  @apply ring-2 ring-offset-2 !important;
+}

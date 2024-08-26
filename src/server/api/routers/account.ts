@@ -1,9 +1,7 @@
 import "server-only";
 
-import {
-  sessions,
-  users
-} from "~/server/db/schema";
+import { session } from "~/server/db/schema/session";
+import { user } from "~/server/db/schema/user";
 import {
   createTRPCRouter,
   privateProcedure,
@@ -35,11 +33,11 @@ export const accountRouter = createTRPCRouter({
     .mutation(async ({ ctx, input: { password, ...input } }) => {
       const conflict =
         (
-          await db.query.users.findMany({
-            where: eq(users.username, input.username),
+          await db.query.user.findMany({
+            where: eq(user.username, input.username),
           })
         ).length > 0 ||
-        (await db.query.users.findMany({ where: eq(users.email, input.email) }))
+        (await db.query.user.findMany({ where: eq(user.email, input.email) }))
           .length > 0;
       if (conflict) {
         throw new TRPCError({
@@ -70,7 +68,7 @@ export const accountRouter = createTRPCRouter({
     .mutation(async ({ input: { email } }) => {
       return {
         exists:
-          (await db.query.users.findMany({ where: eq(users.email, email) }))
+          (await db.query.user.findMany({ where: eq(user.email, email) }))
             .length > 0,
       };
     }),
@@ -84,8 +82,8 @@ export const accountRouter = createTRPCRouter({
       return {
         exists:
           (
-            await db.query.users.findMany({
-              where: eq(users.username, username),
+            await db.query.user.findMany({
+              where: eq(user.username, username),
             })
           ).length > 0,
       };
@@ -127,8 +125,8 @@ export const accountRouter = createTRPCRouter({
       }),
     )
     .mutation(async ({ ctx, input }) => {
-      const getUser = await db.query.users.findFirst({
-        where: eq(users.email, input.email),
+      const getUser = await db.query.user.findFirst({
+        where: eq(user.email, input.email),
       });
 
       if (getUser === undefined) {
@@ -144,13 +142,13 @@ export const accountRouter = createTRPCRouter({
       }
 
       const res = await db
-        .insert(sessions)
+        .insert(session)
         .values({
           token: randomUUID(),
           userId: getUser.id,
         })
         .returning({
-          token: sessions.token,
+          token: session.token,
         });
 
       if (res.length === 0) {

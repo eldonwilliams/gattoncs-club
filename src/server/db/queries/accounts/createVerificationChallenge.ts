@@ -1,6 +1,6 @@
 import { randomUUID } from "crypto";
 import { db } from "../..";
-import { verificationChallenges } from "../../schema";
+import { verificationChallenge } from "../../schema/verificationChallenge";
 import { ServerClient } from "postmark";
 
 const client = new ServerClient(process.env.POSTMARK_TOKEN!);
@@ -9,7 +9,7 @@ export default async function createVerficiationChallenge(
   userdata: Record<string, any>,
 ): Promise<{ token: string; answer: string } | undefined> {
   const res = await db
-    .insert(verificationChallenges)
+    .insert(verificationChallenge)
     .values({
       token: randomUUID(),
       answer: "XXXXXX"

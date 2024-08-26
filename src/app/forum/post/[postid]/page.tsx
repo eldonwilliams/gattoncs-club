@@ -5,6 +5,8 @@ import getComments from "~/server/db/queries/forums/getComments";
 import countPostHearts from "~/server/db/queries/forums/countPostHearts";
 import getUserFromId from "~/server/db/queries/accounts/getUserFromId";
 import Back from "./_components/Back";
+import CommentPost from "./_components/CommentPost";
+import PageContainer from "~/app/_components/PageContainer";
 
 export default async function PostView({
   params,
@@ -13,42 +15,44 @@ export default async function PostView({
     postid?: string;
   };
 }) {
-  const post = await getPost(params.postid as string);
-  const comments = await getComments(params.postid as string);
-  const hearts = await countPostHearts(params.postid as string);
+  const post = await getPost(params.postid!);
+  const comments = await getComments(params.postid!);
+  const hearts = await countPostHearts(params.postid!);
 
   if (post === undefined) {
     redirect("/forum");
   }
 
-  const author = await getUserFromId(post.authorId as string);
+  const author = await getUserFromId(post.authorId);
 
   return (
-    <div className="flex justify-center pt-4">
-      <div className="flex min-h-screen w-full max-w-[750px] flex-col gap-2 px-4 sm:px-10">
-        <Back />
-        <Post
-          content={post.content}
-          author={author?.username}
-          commentCount={comments.length}
-          date={post.createdAt}
-          heartCount={hearts}
-          postId={post.id}
-        />
-        <div className="flex flex-col w-full pl-8">
+    <PageContainer>
+      <Back />
+      <Post
+        content={post.content}
+        author={author?.username}
+        commentCount={comments.length}
+        date={post.createdAt}
+        heartCount={hearts}
+        postId={post.id}
+      />
+      <div className="flex flex-row">
+        <div className="-mt-2 mb-4 ml-2 w-4 rounded-bl-md border-b border-l" />
+        <div className="flex w-full flex-col gap-2">
+          <CommentPost />
           {comments.map(async (comment) => (
             <Post
               key={comment.id}
               content={comment.content}
-              author={
-                (await getUserFromId(comment.authorId as string))?.username
-              }
+              author={(await getUserFromId(comment.authorId))?.username}
               date={comment.createdAt}
               postId={comment.id}
+              commentCount={false}
+              heartCount={false}
             />
           ))}
         </div>
       </div>
-    </div>
+    </PageContainer>
   );
 }

@@ -1,20 +1,23 @@
 import { count, desc, eq, getTableColumns, sql } from "drizzle-orm";
 import { db } from "../..";
-import { comments, postHearts, posts, users } from "../../schema";
+import { comment } from "../../schema/comment";
+import { postHeart } from "../../schema/postHeart";
+import { post } from "../../schema/post";
+import { user } from "../../schema/user";
 
 const postsQuery = db
   .select({
-    ...getTableColumns(posts),
-    comments: count(comments),
-    hearts: count(postHearts),
-    authorUsername: users.username,
+    ...getTableColumns(post),
+    comments: count(comment),
+    hearts: count(postHeart),
+    authorUsername: user.username,
   })
-  .from(posts)
-  .leftJoin(comments, eq(posts.id, comments.postId))
-  .leftJoin(postHearts, eq(posts.id, postHearts.postId))
-  .leftJoin(users, eq(posts.authorId, users.id))
-  .groupBy(posts.id, users.username)
-  .orderBy(desc(posts.createdAt))
+  .from(post)
+  .leftJoin(comment, eq(post.id, comment.postId))
+  .leftJoin(postHeart, eq(post.id, postHeart.postId))
+  .leftJoin(user, eq(post.authorId, user.id))
+  .groupBy(post.id, user.username)
+  .orderBy(desc(post.createdAt))
   .limit(sql.placeholder("limit"))
   .offset(sql.placeholder("offset"))
   .prepare("posts_query_latest");

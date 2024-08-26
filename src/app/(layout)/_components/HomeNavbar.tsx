@@ -11,9 +11,12 @@ import {
 } from "~/components/ui/tooltip";
 import useUser from "~/hooks/useUser";
 import Logout from "./Logout";
+import useAuthenticationScope from "~/hooks/useAuthenticationScope";
 
 export default async function HomeNavbar() {
   const { authenticated } = await useUser();
+  // const forumPreview = await useAuthenticationScope("preview.forum");
+  const coursesPreview = await useAuthenticationScope("preview.courses");
 
   return (
     <>
@@ -39,7 +42,7 @@ export default async function HomeNavbar() {
                 <TooltipContent>Search this site</TooltipContent>
               </Tooltip>
             </div> */}
-            {authenticated && (
+            {/* {authenticated && (
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Link href="/forum">
@@ -55,8 +58,8 @@ export default async function HomeNavbar() {
                 </TooltipTrigger>
                 <TooltipContent>Go to the forum</TooltipContent>
               </Tooltip>
-            )}
-            {authenticated && (
+            )} */}
+            {/* {authenticated && forumPreview && (
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Link href="/dashboard">
@@ -72,6 +75,23 @@ export default async function HomeNavbar() {
                 </TooltipTrigger>
                 <TooltipContent>Go to your dashboard</TooltipContent>
               </Tooltip>
+            )} */}
+            {authenticated && coursesPreview && (
+              <Tooltip>
+              <TooltipTrigger asChild>
+                <Link href="/courses">
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="h-10 w-10 sm:w-auto sm:py-2 sm:pl-3 sm:pr-4"
+                  >
+                    <User className="h-5 w-5 sm:mr-1 sm:h-4 sm:w-4" />{" "}
+                    <p className="hidden sm:inline">Courses</p>
+                  </Button>
+                </Link>
+              </TooltipTrigger>
+              <TooltipContent>Explore courses</TooltipContent>
+            </Tooltip>
             )}
             {!authenticated && (
               <>

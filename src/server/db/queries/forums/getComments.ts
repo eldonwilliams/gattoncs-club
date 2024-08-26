@@ -1,15 +1,15 @@
 import { eq, sql } from "drizzle-orm";
 import { db } from "../..";
-import { comments, commentSchema } from "../../schema";
+import { comment, CommentType } from "../../schema/comment";
 
-const query = db.query.comments
+const query = db.query.comment
   .findMany({
-    where: eq(comments.postId, sql.placeholder("post")),
+    where: eq(comment.postId, sql.placeholder("post")),
   })
   .prepare("comments-of-post");
 
 export default async function getComments(
   post: string,
-): Promise<commentSchema[]> {
+): Promise<CommentType[]> {
   return await query.execute({ post });
 }

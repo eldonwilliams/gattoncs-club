@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { db } from "../..";
-import { sessions } from "../../schema";
+import { session } from "../../schema/session";
 
 /**
  * Checks if a given token is valid
@@ -8,7 +8,7 @@ import { sessions } from "../../schema";
  */
 export default async function verifySession(token: string): Promise<boolean> {
   const foundSession = await db.query.sessions.findFirst({
-    where: eq(sessions.token, token),
+    where: eq(session.token, token),
   });
 
   if (!foundSession) return false;

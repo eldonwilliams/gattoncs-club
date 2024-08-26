@@ -1,17 +1,18 @@
-import { sessions, userModel, users } from "../../schema";
+import { session } from "../../schema/session";
+import { UserType, user } from "../../schema/user";
 import { db } from "../..";
 import { eq, sql } from "drizzle-orm";
 
 const userSessionQuery = db
   .select()
-  .from(users)
-  .innerJoin(sessions, eq(sessions.userId, users.id))
-  .where(eq(sessions.token, sql.placeholder("token")))
+  .from(user)
+  .innerJoin(session, eq(session.userId, user.id))
+  .where(eq(session.token, sql.placeholder("token")))
   .prepare("user_session_query");
 
 export default async function getUserFromSession(
   token: string,
-): Promise<userModel | undefined> {
+): Promise<UserType | undefined> {
   return (
     await userSessionQuery.execute({
       token,

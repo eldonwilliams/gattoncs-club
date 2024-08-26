@@ -9,7 +9,7 @@ const config = {
     images: {
         remotePatterns: [
             {
-                hostname: "*.wku.edu",
+                hostname: "img.youtube.com",
                 protocol: "https"
             }
         ]
@@ -17,7 +17,9 @@ const config = {
     eslint: {
         ignoreDuringBuilds: true,
     },
-    compiler: {}
+    compiler: {
+        styledComponents: true,
+    }
 };
 
 export default config;

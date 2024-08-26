@@ -1,13 +1,14 @@
 import { eq } from "drizzle-orm";
 import { db } from "../..";
-import { users, userModel, verificationChallenges } from "../../schema";
+import { verificationChallenge } from "../../schema/verificationChallenge";
+import { user, UserType } from "../../schema/user";
 
 export default async function checkVerificationChallenge(
   token: string,
   answer: string,
 ): Promise<boolean> {
-  const challenge = await db.query.verificationChallenges.findFirst({
-    where: eq(verificationChallenges.token, token),
+  const challenge = await db.query.verificationChallenge.findFirst({
+    where: eq(verificationChallenge.token, token),
   });
 
   if (challenge === undefined) {
@@ -18,12 +19,12 @@ export default async function checkVerificationChallenge(
 
   if (result) {
     await db.transaction(async (tx) => {
-      await tx.insert(users).values({
-        ...(challenge.userdata as userModel),
+      await tx.insert(user).values({
+        ...(challenge.userdata as UserType),
       });
       await tx
-        .delete(verificationChallenges)
-        .where(eq(verificationChallenges.token, token));
+        .delete(verificationChallenge)
+        .where(eq(verificationChallenge.token, token));
     });
   }
 

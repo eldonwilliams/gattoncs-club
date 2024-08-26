@@ -1,6 +1,6 @@
 import "server-only";
 import { db } from "../..";
-import { postHearts } from "../../schema";
+import { postHeart } from "../../schema/postHeart";
 import getUserFromSession from "../accounts/getUserFromSession";
 
 export default async function likePost(
@@ -12,7 +12,7 @@ export default async function likePost(
 
     if (user === undefined) return false;
 
-    await db.insert(postHearts).values({
+    await db.insert(postHeart).values({
       userId: user.id,
       postId,
     });
