@@ -2,9 +2,7 @@ import Link from 'next/link'
 import React from 'react'
 import { Button } from '~/components/ui/button'
 
-interface ReturnToCoursesProps {}
-
-function ReturnToCourses(props: ReturnToCoursesProps) {
+function ReturnToCourses() {
 
   return (
     <Link href="/courses">

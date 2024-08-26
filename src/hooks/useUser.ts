@@ -2,7 +2,7 @@ import "server-only";
 
 import { cookies } from "next/headers";
 import getUserFromSession from "~/server/db/queries/accounts/getUserFromSession";
-import { UserType } from "~/server/db/schema/user";
+import { type UserType } from "~/server/db/schema/user";
 
 export interface UseUserData {
   user: UserType | undefined;
@@ -18,7 +18,7 @@ export default async function useUser(): Promise<UseUserData> {
     };
   }
 
-  const userSessionToken = sessionCookie!.value;
+  const userSessionToken = sessionCookie.value;
 
   const user = await getUserFromSession(userSessionToken);
 

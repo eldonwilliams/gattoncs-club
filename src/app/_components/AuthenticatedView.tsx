@@ -5,24 +5,24 @@ import { redirect, RedirectType } from "next/navigation";
 import useAuthenticationScope from "~/hooks/useAuthenticationScope";
 
 export default async function AuthenticatedView({
-    scope,
-    children,
+  scope,
+  children,
 }: {
-    scope?: string,
-    children?: JSX.Element,
+  scope?: string;
+  children?: JSX.Element;
 }) {
-    const { authenticated, } = await useUser();
+  const { authenticated } = await useUser();
+  const hasScope = await useAuthenticationScope(scope ?? "");
 
-    if (!authenticated) {
-        return redirect("/flows/login", RedirectType.replace);
-    }
+  if (!scope) return children;
 
-    if (scope) {
-        const hasScope = await useAuthenticationScope(scope);
-        if (!hasScope) {
-            return redirect("/", RedirectType.replace);
-        }
-    }
+  if (!authenticated) {
+    return redirect("/flows/login", RedirectType.replace);
+  }
 
-    return children;
+  if (scope && !hasScope) {
+    return redirect("/", RedirectType.replace);
+  }
+
+  return children;
 }

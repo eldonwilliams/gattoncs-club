@@ -7,5 +7,6 @@ export default function publishCourse(id: string): void {
     .set({
       published: true,
     })
-    .where(eq(course.id, id));
+    .where(eq(course.id, id))
+    .catch((e) => console.log(e));
 }

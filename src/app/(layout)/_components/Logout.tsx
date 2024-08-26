@@ -15,7 +15,6 @@ export default function Logout() {
     onSuccess: () => {
       router.refresh();
     },
-    onError: () => {},
   });
   const router = useRouter();
 

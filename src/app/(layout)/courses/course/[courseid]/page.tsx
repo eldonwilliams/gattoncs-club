@@ -16,8 +16,8 @@ function Course({ params: { courseid } }: CourseProps) {
       <ReturnToCourses />
       <h1 className="text-xl font-bold">Lessons {courseid}</h1>
       <div className="flex flex-row flex-wrap gap-2">
-        {["CSS", "JS", "HTML", "Sys Admin"].map((x) => (
-          <Badge variant="outline">{x}</Badge>
+        {["CSS", "JS", "HTML", "Sys Admin"].map((x, i) => (
+          <Badge variant="outline" key={i}>{x}</Badge>
         ))}
       </div>
       <div className="flex flex-col gap-2">

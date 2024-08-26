@@ -30,8 +30,8 @@ export default function RegistrationChallenge({
   onSuccess,
   onError,
 }: {
-  onSuccess: any;
-  onError: any;
+  onSuccess: () => void;
+  onError: () => void;
 }) {
   const submitChallenge = api.account.registrationChallenge.useMutation();
 

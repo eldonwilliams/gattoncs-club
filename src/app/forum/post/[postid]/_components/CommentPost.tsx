@@ -8,8 +8,6 @@ import { Textarea } from "~/components/ui/textarea";
 import { Button } from "~/components/ui/button";
 import { Send } from "lucide-react";
 
-interface CommentPostProps {}
-
 const CommentPostFormSchema = z.object({
   content: z
     .string()
@@ -17,7 +15,7 @@ const CommentPostFormSchema = z.object({
     .max(800, "Comments cannot be over 800 characters."),
 });
 
-export default function CommentPost(props: CommentPostProps) {
+export default function CommentPost() {
   const form = useForm<z.infer<typeof CommentPostFormSchema>>({
     values: {
       content: "",
@@ -25,7 +23,9 @@ export default function CommentPost(props: CommentPostProps) {
     resolver: zodResolver(CommentPostFormSchema),
   });
 
-  function handleSubmit({}: z.infer<typeof CommentPostFormSchema>) {}
+  function handleSubmit({}: z.infer<typeof CommentPostFormSchema>) {
+    return;
+  }
 
   return (
     <Form {...form}>

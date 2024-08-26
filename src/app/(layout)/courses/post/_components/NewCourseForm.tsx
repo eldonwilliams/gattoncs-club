@@ -18,7 +18,6 @@ import { Textarea } from "~/components/ui/textarea";
 import { Checkbox } from "~/components/ui/checkbox";
 import { Badge } from "~/components/ui/badge";
 import CoursePreview from "../../_components/CoursePreview";
-import { useEffect } from "react";
 import Link from "next/link";
 
 interface NewCourseFormProps {
@@ -34,18 +33,20 @@ export const NewCourseFormFormSchema = z.object({
 });
 
 function NewCourseForm({ form: formProp }: NewCourseFormProps) {
-  const form =
-    formProp ??
-    useForm<z.infer<typeof NewCourseFormFormSchema>>({
-      values: {
-        title: "",
-        description: "",
-        published: false,
-        skills: [],
-        video_id: "",
-      },
-      resolver: zodResolver(NewCourseFormFormSchema),
-    });
+  let form = useForm<z.infer<typeof NewCourseFormFormSchema>>({
+    values: {
+      title: "",
+      description: "",
+      published: false,
+      skills: [],
+      video_id: "",
+    },
+    resolver: zodResolver(NewCourseFormFormSchema),
+  });
+
+  if (formProp) {
+    form = formProp;
+  }
 
   function handleSubmit(form: z.infer<typeof NewCourseFormFormSchema>) {
     console.log("form", form);

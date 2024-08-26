@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { api, RouterOutputs } from "~/trpc/react";
+import { api, type RouterOutputs } from "~/trpc/react";
 type Posts = RouterOutputs["forum"]["getPosts"];
 
-export default function usePosts(page: number = 0): Posts {
+export default function usePosts(page = 0): Posts {
     const [posts, setPosts] = useState<Posts>([]);
     const promise = api.forum.getPosts.useSuspenseQuery({
         page,

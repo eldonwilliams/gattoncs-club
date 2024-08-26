@@ -2,7 +2,7 @@ import React from "react";
 
 interface PageContainerProps {
   className?: string;
-  children?: any;
+  children?: React.ReactNode;
 }
 
 function PageContainer({ children, className, }: PageContainerProps) {

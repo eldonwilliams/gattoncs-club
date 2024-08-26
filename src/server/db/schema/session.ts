@@ -1,4 +1,4 @@
-import { InferSelectModel, relations } from "drizzle-orm";
+import { type InferSelectModel, relations } from "drizzle-orm";
 import { serial, varchar, boolean } from "drizzle-orm/pg-core";
 import { createTable } from "../schema";
 import { user } from "./user";

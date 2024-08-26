@@ -14,7 +14,7 @@ export default function PostTest() {
         post.mutate({
             content: randomBytes(64).toString("hex"),
         }, {
-            onSuccess: router.refresh,
+            onSuccess: () => router.refresh(),
         });
     }}>
         <Plus />

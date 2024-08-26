@@ -15,7 +15,6 @@ function CoursePreview({
   thumbnailSource,
   courseName,
   courseDescription,
-  published,
   id,
   skills,
 }: CoursePreviewProps) {

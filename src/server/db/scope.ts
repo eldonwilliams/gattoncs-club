@@ -1,7 +1,7 @@
 export function hasScope(scopes: string[], scope: string): boolean {
-  let scopeComponents = scope.split(".");
+  const scopeComponents = scope.split(".");
   // scope.inner.*
-  let matchedScopes = scopes.filter((currentScope) => {
+  const matchedScopes = scopes.filter((currentScope) => {
     let matchAll = false;
     return currentScope
       .split(".")

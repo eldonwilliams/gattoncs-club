@@ -2,10 +2,6 @@
 
 import { Heart, MessageSquareText, MoreHorizontal } from "lucide-react";
 import { Button } from "~/components/ui/button";
-import Markdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import remarkToc from "remark-toc";
-import rehypeHighlight from "rehype-highlight";
 import "./PostMarkdown.css";
 import {
   Tooltip,
@@ -20,7 +16,6 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu";
-import React from "react";
 import PostMarkdown from "./PostMarkdown";
 
 export default function Post({
