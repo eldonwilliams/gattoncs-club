@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { db } from "../..";
 import { verificationChallenge } from "../../schema/verificationChallenge";
-import { user, UserType } from "../../schema/user";
+import { user, type UserType } from "../../schema/user";
 
 export default async function checkVerificationChallenge(
   token: string,
@@ -15,7 +15,7 @@ export default async function checkVerificationChallenge(
     return false;
   }
 
-  let result = challenge.answer === answer;
+  const result = challenge.answer === answer;
 
   if (result) {
     await db.transaction(async (tx) => {

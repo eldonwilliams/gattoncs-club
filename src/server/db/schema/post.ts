@@ -1,5 +1,5 @@
 import cryptoRandomString from "crypto-random-string";
-import { InferSelectModel, relations } from "drizzle-orm";
+import { type InferSelectModel, relations } from "drizzle-orm";
 import { varchar, timestamp } from "drizzle-orm/pg-core";
 import { createTable } from "../schema";
 import { comment } from "./comment";

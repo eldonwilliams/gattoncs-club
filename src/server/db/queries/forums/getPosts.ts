@@ -22,6 +22,6 @@ const postsQuery = db
   .offset(sql.placeholder("offset"))
   .prepare("posts_query_latest");
 
-export default async function getPosts(page: number = 0) {
+export default async function getPosts(page = 0) {
   return await postsQuery.execute({ limit: 10, offset: page * 10 });
 }

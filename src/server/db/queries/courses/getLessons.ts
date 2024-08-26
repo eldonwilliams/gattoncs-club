@@ -1,6 +1,6 @@
 import { db } from "../..";
-import { lesson, LessonType } from "../../schema/lesson";
-import { PageParameters } from "../shared";
+import { lesson, type LessonType } from "../../schema/lesson";
+import { type PageParameters } from "../shared";
 
 export default function getLessons({
   page = 0,

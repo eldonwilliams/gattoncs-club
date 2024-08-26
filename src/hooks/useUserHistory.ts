@@ -1,9 +1,6 @@
-import { useEffect, useReducer, useState } from "react";
-import { useLocalStorage } from "./useLocalStorage";
+import { useEffect, useState } from "react";
 
-export type UserHistoryObject = {
-  [key: string]: string;
-};
+export type UserHistoryObject = Record<string, string>;
 
 export interface UserHistory {
   userHistory: UserHistoryObject;
@@ -12,13 +9,13 @@ export interface UserHistory {
   setBoolean: (item: string, value: boolean) => void;
   getNumber: (item: string) => number;
   setNumber: (item: string, value: number) => void;
-  getString: (item: string) => string;
+  getString: (item: string) => string | undefined;
   setString: (item: string, value: string) => void;
   clearUserHistory: () => void;
 }
 
 export default function useUserHistory(): UserHistory {
-  const [userHistory, setUserHistory] = useState<any>({});
+  const [userHistory, setUserHistory] = useState<Record<string, string>>({});
 
   useEffect(() => {
     if (

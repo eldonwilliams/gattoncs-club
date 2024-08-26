@@ -30,7 +30,7 @@ export const accountRouter = createTRPCRouter({
           .refine((p) => /^[ A-Za-z0-9_@./#&+-]*$/.test(p) && !p.includes(" ")),
       }),
     )
-    .mutation(async ({ ctx, input: { password, ...input } }) => {
+    .mutation(async ({ input: { password, ...input } }) => {
       const conflict =
         (
           await db.query.user.findMany({
@@ -95,7 +95,7 @@ export const accountRouter = createTRPCRouter({
       }),
     )
     .mutation(async ({ input: { answer } }) => {
-      let token = cookies().get("ch_token");
+      const token = cookies().get("ch_token");
       if (token === undefined) {
         throw new TRPCError({
           code: "UNAUTHORIZED",
@@ -124,7 +124,7 @@ export const accountRouter = createTRPCRouter({
           .refine((p) => /^[ A-Za-z0-9_@./#&+-]*$/.test(p) && !p.includes(" ")),
       }),
     )
-    .mutation(async ({ ctx, input }) => {
+    .mutation(async ({ input }) => {
       const getUser = await db.query.user.findFirst({
         where: eq(user.email, input.email),
       });
@@ -135,7 +135,7 @@ export const accountRouter = createTRPCRouter({
         });
       }
 
-      if (!compareSync(input.password, getUser?.passwordHash!)) {
+      if (!compareSync(input.password, getUser?.passwordHash)) {
         throw new TRPCError({
           code: "UNAUTHORIZED",
         });

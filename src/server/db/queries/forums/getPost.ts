@@ -1,5 +1,5 @@
 import "server-only";
-import { post, PostType } from "../../schema/post";
+import { post, type PostType } from "../../schema/post";
 import { db } from "../..";
 import { eq } from "drizzle-orm";
 

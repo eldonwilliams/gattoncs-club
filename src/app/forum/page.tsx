@@ -24,7 +24,7 @@ export default async function Forum() {
           />
         ),
       )}
-      {posts.length === 0 && <p>There's nothing yet...</p>}
+      {posts.length === 0 && <p>There&apos;s nothing yet...</p>}
       <PostTest />
     </PageContainer>
   );

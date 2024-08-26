@@ -24,13 +24,13 @@ export const forumRouter = createTRPCRouter({
           code: "UNAUTHORIZED",
         });
 
-      const user = await getUserFromSession(ctx.session as string);
+      const user = await getUserFromSession(ctx.session!);
       if (user === undefined)
         throw new TRPCError({
           code: "UNAUTHORIZED",
         });
 
-      const post = await db
+      const newPost = await db
         .insert(post)
         .values({
           authorId: user.id,
@@ -38,7 +38,7 @@ export const forumRouter = createTRPCRouter({
         })
         .returning();
 
-      if (post.length === 0)
+      if (newPost.length === 0)
         throw new TRPCError({
           code: "INTERNAL_SERVER_ERROR",
         });
@@ -47,20 +47,20 @@ export const forumRouter = createTRPCRouter({
     }),
   deletePost: privateProcedure
     .input(z.object({}))
-    .mutation(({ ctx, input }) => {}),
+    .mutation(({ }) => {}),
   likePost: privateProcedure
     .input(z.object({}))
-    .mutation(({ ctx, input }) => {}),
+    .mutation(({ }) => {}),
   commentOnPost: privateProcedure
     .input(z.object({}))
-    .mutation(({ ctx, input }) => {}),
+    .mutation(({ }) => {}),
   getPost: privateProcedure
     .input(
       z.object({
         id: z.string(),
       }),
     )
-    .query(async ({ ctx, input }) => {
+    .query(async ({ input }) => {
       return await getPost(input.id);
     }),
   getPosts: privateProcedure

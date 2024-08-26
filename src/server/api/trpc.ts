@@ -12,8 +12,6 @@ import { ZodError } from "zod";
 
 import { db } from "~/server/db";
 import verifySession from "../db/queries/accounts/verifySession";
-import { NextRequest, NextResponse } from "next/server";
-import { hasScope } from "../db/scope";
 import userHasAuthenticationScope from "../db/queries/accounts/userHasAuthenticationScope";
 import getUserFromSession from "../db/queries/accounts/getUserFromSession";
 
@@ -31,7 +29,7 @@ import getUserFromSession from "../db/queries/accounts/getUserFromSession";
  */
 export const createTRPCContext = async (opts: {
   headers: Headers;
-  session: string | false;
+  session: string | undefined;
 }) => {
   return {
     db,
@@ -92,7 +90,7 @@ export const createTRPCRouter = t.router;
 export const publicProcedure = t.procedure;
 
 export const privateProcedure = t.procedure.use(async ({ ctx, ...opts }) => {
-  if (ctx.session === false) {
+  if (ctx.session === undefined) {
     throw new TRPCError({
       code: "UNAUTHORIZED",
     });
@@ -110,7 +108,7 @@ export const privateProcedure = t.procedure.use(async ({ ctx, ...opts }) => {
 
 export const authorizedProcedure = (scope: string) =>
   privateProcedure.use(async ({ ctx, ...opts }) => {
-    if (ctx.session === false) {
+    if (ctx.session === undefined) {
       throw new TRPCError({
         code: "UNAUTHORIZED",
       });
@@ -131,7 +129,7 @@ export const authorizedProcedure = (scope: string) =>
   });
 
 export const publicOnlyProcedure = t.procedure.use(async ({ ctx, ...opts }) => {
-  if (ctx.session !== false) {
+  if (ctx.session !== undefined) {
     throw new TRPCError({
       code: "UNAUTHORIZED",
     });

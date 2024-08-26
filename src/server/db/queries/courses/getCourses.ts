@@ -1,6 +1,6 @@
 import { db } from "../..";
-import { course, CourseType } from "../../schema/course";
-import { PageParameters } from "../shared";
+import { course, type CourseType } from "../../schema/course";
+import { type PageParameters } from "../shared";
 
 export default function getCourses({
   page = 0,

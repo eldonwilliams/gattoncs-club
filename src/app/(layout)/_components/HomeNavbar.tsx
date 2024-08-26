@@ -3,7 +3,7 @@ import { Button } from "~/components/ui/button";
 import Image from "next/image";
 import Link from "next/link";
 import { ModeToggle } from "../../_components/ModeToggle";
-import { CircuitBoard, LogIn, User, UserRoundPlus } from "lucide-react";
+import { LogIn, User, UserRoundPlus } from "lucide-react";
 import {
   Tooltip,
   TooltipContent,

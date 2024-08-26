@@ -6,7 +6,7 @@ import { ServerClient } from "postmark";
 const client = new ServerClient(process.env.POSTMARK_TOKEN!);
 
 export default async function createVerficiationChallenge(
-  userdata: Record<string, any>,
+  userdata: Record<string, unknown>,
 ): Promise<{ token: string; answer: string } | undefined> {
   const res = await db
     .insert(verificationChallenge)
@@ -21,9 +21,9 @@ export default async function createVerficiationChallenge(
     .returning();
 
   if (res.length > 0) {
-    client.sendEmailWithTemplate({
+    await client.sendEmailWithTemplate({
       From: "noreply@gattoncs.club",
-      To: userdata.email!,
+      To: userdata.email! as unknown as string,
       TemplateAlias: "email-verification",
       TemplateModel: {
         answer: res[0]!.answer,

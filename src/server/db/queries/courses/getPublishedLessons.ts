@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { db } from "../..";
-import { lesson, LessonType } from "../../schema/lesson";
-import { PageParameters } from "../shared";
+import { lesson, type LessonType } from "../../schema/lesson";
+import { type PageParameters } from "../shared";
 
 export default function getPublishedLessons({
   page = 0,

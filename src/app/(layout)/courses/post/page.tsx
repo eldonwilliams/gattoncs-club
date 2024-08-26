@@ -2,9 +2,7 @@ import AuthenticatedView from "~/app/_components/AuthenticatedView";
 import PageContainer from "~/app/_components/PageContainer";
 import NewCourseForm from "./_components/NewCourseForm";
 
-interface PostCourseProps {}
-
-function PostCourse(props: PostCourseProps) {
+function PostCourse() {
   return (
     <AuthenticatedView scope="admin.course.post">
       <PageContainer className="lg:max-w-[1400px]">

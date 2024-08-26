@@ -7,10 +7,10 @@ import { session } from "../../schema/session";
  * @param token
  */
 export default async function verifySession(token: string): Promise<boolean> {
-  const foundSession = await db.query.sessions.findFirst({
+  const foundSession = await db.query.session.findFirst({
     where: eq(session.token, token),
   });
 
   if (!foundSession) return false;
-  return foundSession.active;
+  return foundSession?.active ?? false;
 }

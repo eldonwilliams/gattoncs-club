@@ -1,6 +1,3 @@
-import { NextRequest, NextResponse } from "next/server";
-import getUserFromSession from "./server/db/queries/accounts/getUserFromSession";
+import { type NextRequest } from "next/server";
 
-export async function middleware(request: NextRequest) {
-
-}
+export async function middleware(_: NextRequest) {}

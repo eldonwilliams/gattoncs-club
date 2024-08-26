@@ -36,8 +36,8 @@ export default function RegisterForm({
   onSuccess: successCallback,
   onFailure: failureCallback,
 }: {
-  onSuccess: Function;
-  onFailure: Function;
+  onSuccess: () => void;
+  onFailure: () => void;
 }) {
   const register = api.account.register.useMutation();
   const usernameConflict = api.account.usernameConflict.useMutation();
@@ -78,7 +78,8 @@ export default function RegisterForm({
                       message: "This username already exists.",
                     });
                   }
-                });
+                })
+                .catch(console.log);
               emailConflict
                 .mutateAsync({
                   email,
@@ -90,7 +91,8 @@ export default function RegisterForm({
                       message: "This email already exists.",
                     });
                   }
-                });
+                })
+                .catch(console.log);
             }
             res();
             failureCallback();
