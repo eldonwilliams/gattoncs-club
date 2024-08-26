@@ -6,11 +6,16 @@
  * TL;DR - This is where all the tRPC server stuff is created and plugged in. The pieces you will
  * need to use are documented accordingly near the end.
  */
-import { initTRPC } from "@trpc/server";
+import { initTRPC, TRPCError } from "@trpc/server";
 import superjson from "superjson";
 import { ZodError } from "zod";
 
 import { db } from "~/server/db";
+import verifySession from "../db/queries/accounts/verifySession";
+import { NextRequest, NextResponse } from "next/server";
+import { hasScope } from "../db/scope";
+import userHasAuthenticationScope from "../db/queries/accounts/userHasAuthenticationScope";
+import getUserFromSession from "../db/queries/accounts/getUserFromSession";
 
 /**
  * 1. CONTEXT
@@ -24,7 +29,10 @@ import { db } from "~/server/db";
  *
  * @see https://trpc.io/docs/server/context
  */
-export const createTRPCContext = async (opts: { headers: Headers }) => {
+export const createTRPCContext = async (opts: {
+  headers: Headers;
+  session: string | false;
+}) => {
   return {
     db,
     ...opts,
@@ -40,6 +48,7 @@ export const createTRPCContext = async (opts: { headers: Headers }) => {
  */
 const t = initTRPC.context<typeof createTRPCContext>().create({
   transformer: superjson,
+
   errorFormatter({ shape, error }) {
     return {
       ...shape,
@@ -81,3 +90,52 @@ export const createTRPCRouter = t.router;
  * are logged in.
  */
 export const publicProcedure = t.procedure;
+
+export const privateProcedure = t.procedure.use(async ({ ctx, ...opts }) => {
+  if (ctx.session === false) {
+    throw new TRPCError({
+      code: "UNAUTHORIZED",
+    });
+  }
+
+  const valid = await verifySession(ctx.session);
+  if (valid) {
+    return opts.next();
+  } else {
+    throw new TRPCError({
+      code: "UNAUTHORIZED",
+    });
+  }
+});
+
+export const authorizedProcedure = (scope: string) =>
+  privateProcedure.use(async ({ ctx, ...opts }) => {
+    if (ctx.session === false) {
+      throw new TRPCError({
+        code: "UNAUTHORIZED",
+      });
+    }
+    const id = await getUserFromSession(ctx.session);
+    if (id === undefined) {
+      throw new TRPCError({
+        code: "UNAUTHORIZED",
+      });
+    }
+    const has = await userHasAuthenticationScope(id.id, scope);
+    if (!has) {
+      throw new TRPCError({
+        code: "UNAUTHORIZED",
+      });
+    }
+    return opts.next();
+  });
+
+export const publicOnlyProcedure = t.procedure.use(async ({ ctx, ...opts }) => {
+  if (ctx.session !== false) {
+    throw new TRPCError({
+      code: "UNAUTHORIZED",
+    });
+  }
+
+  return opts.next();
+});

@@ -1,0 +1,1 @@
+ALTER TABLE "gattoncs-club-dev_courses" ADD COLUMN "youtude_id" varchar NOT NULL;

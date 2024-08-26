@@ -5,6 +5,21 @@
 await import("./src/env.js");
 
 /** @type {import("next").NextConfig} */
-const config = {};
+const config = {
+    images: {
+        remotePatterns: [
+            {
+                hostname: "img.youtube.com",
+                protocol: "https"
+            }
+        ]
+    },
+    eslint: {
+        ignoreDuringBuilds: true,
+    },
+    compiler: {
+        styledComponents: true,
+    }
+};
 
 export default config;
